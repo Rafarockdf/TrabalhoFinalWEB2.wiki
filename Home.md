@@ -1,294 +1,143 @@
-## Página Inicial
+## Visão Geral do Projeto
 
-Esta documentação descreve a **Página Inicial** (`index.html`) do projeto, pronta para uso em um Wiki do GitHub.
+O **HealthPal** é uma aplicação web voltada à promoção da saúde e do bem-estar, projetada para auxiliar usuários no gerenciamento de atividades físicas, alimentação e indicadores de saúde como o IMC. O sistema também oferece funcionalidades educativas e um painel administrativo para controle de conteúdo e usuários.
 
----
+A ideia central do projeto é permitir que o usuário monitore seu progresso de forma intuitiva e visual, além de oferecer conteúdos personalizados de acordo com seus registros. Com uma interface amigável e moderna, o sistema visa promover hábitos saudáveis e facilitar o autocuidado.
 
-## Visão Geral
-
-Página landing responsiva em Português (pt-BR) com tema `modern`, vídeo de fundo, sidebar fixa, cards de navegação e alternância claro/escuro.
+O sistema foi desenvolvido com uma arquitetura modular, separando as páginas e funcionalidades em pastas organizadas por sprint e por área do sistema, o que favorece a manutenção e escalabilidade.
 
 ---
 
-## Estrutura de Pastas
+## Tecnologias Utilizadas
 
-```
-projeto/
-├─ Tela Inicial/
-│  └─ html/
-│     └─ TelaInicial.html
-├─ Tela Educacao/
-│  └─ HTML/
-│     └─ educacao.html
-├─ Sobre/
-│  └─ html/
-│     └─ sobre.html
-├─ css/
-│  └─ index.css
-├─ js/
-│  └─ teste.js
-├─ video.mp4
-├─ logo.png
-└─ index.html
-```
+O desenvolvimento do HealthPal integrou diversas tecnologias modernas:
 
----
+**Frontend:**
 
-## Dependências Externas
+* HTML5 e CSS3: utilizados para estruturação e estilização das páginas.
+* JavaScript: scripts para validações, interações dinâmicas e carregamento de conteúdo assíncrono.
+* ApexCharts.js: biblioteca de gráficos utilizada na dashboard para visualização dos dados de progresso do usuário.
+* Font Awesome: ícones utilizados em toda a aplicação.
+* Google Fonts: tipografias modernas e legíveis.
 
-Carregadas no `<head>` via CDN:
+**Backend:**
 
-```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-```
+* PHP: manipulação de dados, autenticação, requisições ao banco e segurança básica.
 
-* **Meyer Reset CSS**: normaliza estilos.
-* **Font Awesome 5.15.4**: ícones via `<i class="fas …">`.
-* **Boxicons 2.1.4**: ícones alternativos.
-* **Google Fonts (Cairo)**: família tipográfica.
+**Banco de Dados:**
+
+* MySQL: estrutura relacional para armazenar dados de usuários, registros de atividades, alimentos, entre outros.
+* SQL Trigger: `TriggerUsuarioCalculaIMC.sql` calcula o IMC automaticamente ao registrar um novo usuário.
+
+**Outros:**
+
+* Reset CSS (Meyer): utilizado para normalizar o estilo em todos os navegadores.
+* Organização modular em pastas por sprint e por área funcional.
 
 ---
 
-## `index.html`
+## Páginas do Sistema
 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR" data-theme="modern">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página Inicial</title>
-  <!-- Reset, ícones e fonte -->
-  <link rel="stylesheet" href="…/reset.min.css" />
-  <link rel="stylesheet" href="…/font-awesome.min.css" />
-  <link rel="stylesheet" href="…/boxicons.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/index.css">
-  <style>
-    /* Ícones dentro de .status */
-    .status i, .status svg {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      color: var(--clr-highlight);
-    }
-  </style>
-</head>
-<body>
+### Tela Inicial
 
-  <!-- Sidebar Superior -->
-  <div class="top-sidebar">
-    <div class="top-sidebar-content">
-      <div class="logo"><div class="cross"></div></div>
-      <div class="menu">
-        <ul>
-          <li><a href="…/TelaInicial.html"><i class="fas fa-home"></i> Página Inicial</a></li>
-          <li><a href="…/educacao.html"><i class="fas fa-apple-alt"></i> Dietas</a></li>
-          <li><a href="…/educacao.html"><i class="fas fa-dumbbell"></i> Treinos</a></li>
-          <li><a href="…/nova.html"><i class="fas fa-book"></i> Educação</a></li>
-        </ul>
-      </div>
-      <div class="top-switch-profile">
-        <div class="switch">
-          <i class="fas fa-sun"></i>
-          <span class="switch__track"></span>
-          <i class="fas fa-moon"></i>
-        </div>
-        <div class="profile-icon">
-          <i class="fas fa-user-circle"></i>
-        </div>
-      </div>
-      <div class="menu-toggle top-toggle">
-        <i class="fas fa-bars"></i>
-      </div>
-    </div>
-  </div>
+**Local:** `SPRINT4/Tela Inicial/html/TelaInicial.html`
 
-  <!-- Vídeo de Fundo -->
-  <div class="bg-video-wrapper">
-    <video class="bg-video" autoplay muted loop playsinline>
-      <source src="../video.mp4" type="video/mp4">
-      Seu navegador não suporta vídeo em background.
-    </video>
-  </div>
+É a primeira página que o usuário visualiza ao acessar o sistema. Apresenta o nome do sistema, uma introdução visual com imagens e vídeos sobre o propósito do HealthPal. Inclui chamadas para login ou cadastro. Possui design moderno e adaptado a dispositivos móveis.
 
-  <!-- Loader -->
-  <div class="loading loading--hide">
-    <i class="fa fa-spinner loading__spinner"></i>
-  </div>
+### Login
 
-  <!-- Conteúdo Principal -->
-  <div class="container">
-    <div class="imagem">
-      <img src="../logo.png" alt="Logo do Site">
-    </div>
-    <div class="text">
-      <div class="summary">
-        <p>
-          Bem-vindo ao nosso site! Aqui você encontrará conteúdos exclusivos sobre saúde, bem-estar e educação.
-          Nossa missão é oferecer informações confiáveis e recursos úteis para o seu dia a dia.
-        </p>
-      </div>
-    </div>
-    <div class="cards-container">
-      <section class="status">
-        <i class="fas fa-chart-bar"></i>
-        <h2>Gráfico</h2>
-        <p>Visualize seus dados e progresso.</p>
-        <a href="…/sobre.html"><button>Ver Mais</button></a>
-      </section>
-      <section class="status">
-        <i class="fas fa-running"></i>
-        <h2>Esporte</h2>
-        <p>Encontre dicas e informações sobre atividades físicas.</p>
-        <a href="…/sobre.html"><button>Descobrir</button></a>
-      </section>
-      <section class="status">
-        <i class="fas fa-book-open"></i>
-        <h2>Educação</h2>
-        <p>Acesse conteúdos educativos e informativos.</p>
-        <a href="…/sobre.html"><button>Aprender</button></a>
-      </section>
-      <section class="status">
-        <i class="fas fa-shopping-cart"></i>
-        <h2>Loja</h2>
-        <p>Confira nossos produtos e ofertas.</p>
-        <a href="…/sobre.html"><button>Comprar</button></a>
-      </section>
-    </div>
-  </div>
+**Local:** `SPRINT4/Login/html/login.html`
 
-  <script src="../js/teste.js"></script>
-</body>
-</html>
-```
+Permite que o usuário autentique sua conta informando e-mail e senha. Há validação de campos no frontend, bem como autenticação no backend via PHP. Em caso de erro, mensagens são exibidas dinamicamente ao usuário. O uso de sessões é feito após o login.
 
-### Seções principais
+### Cadastro
 
-1. **Sidebar Superior** (`.top-sidebar`):
+**Local:** `SPRINT4/Cadastro/html/cadastro.html`
 
-   * Logo, menu de navegação, alternância claro/escuro e ícone de perfil.
-2. **Vídeo de Fundo** (`.bg-video-wrapper`): vídeo cobrindo toda a tela.
-3. **Loader** (`.loading`): spinner de carregamento oculto por padrão.
-4. **Conteúdo** (`.container`): logo, texto de boas-vindas e cards interativos.
+Formulário completo para criação de conta. Solicita dados como nome, idade, altura, peso e e-mail. Após o cadastro, o sistema ativa a trigger SQL para cálculo automático do IMC do usuário.
+
+### Tela Intermediária (Login/Cadastro)
+
+**Local:** `SPRINT4/Tela intermediaria/html/telaLoginCadastro.html`
+
+Oferece a escolha entre fazer login ou se cadastrar. Ideal para orientar usuários novos e recorrentes. Apresenta uma interface amigável com ícones e transições suaves.
+
+### Dashboard
+
+**Local:** `SPRINT4/Dasboard/html/dashboard.html`
+
+Página analítica com gráficos gerados por ApexCharts que mostram o progresso do usuário em relação a alimentação, atividade física e IMC. Os dados são recuperados do banco e exibidos dinamicamente.
+
+### Perfil
+
+**Local:** `SPRINT4/Perfil/html/perfil.html`
+
+Permite ao usuário visualizar e editar seus dados pessoais, como nome, idade, altura e peso. Alterações atualizam os dados diretamente no banco. A interface é limpa e informativa.
+
+### Registros (Atividades e Alimentação)
+
+**Local:** `SPRINT4/telaRegistros/html/`
+
+Contém duas páginas:
+
+* `telaRegistros.html`: registros de atividades físicas
+* `registros_alimentacao.html`: alimentação e humor
+
+Ambas permitem entradas manuais por parte do usuário, com dados salvos no banco via requisições PHP. A interface incentiva o uso contínuo por meio de botões acessíveis e feedback imediato.
+
+### Calculadora de Feedback
+
+**Local:** `SPRINT4/telaCalculadora/html/telaCalculadora.html`
+
+Baseando-se nos registros do usuário, oferece feedbacks personalizados sobre o progresso geral. Ajuda o usuário a tomar decisões saudáveis a partir de recomendações geradas de forma automatizada.
+
+### Educação
+
+**Local:** `SPRINT4/Tela Educacao/HTML/nova.html`
+
+Traz conteúdos sobre alimentação, saúde mental, exercícios e bem-estar. Apresenta textos, vídeos e listas organizadas por categorias, com foco em educação continuada.
+
+### Sobre
+
+**Local:** `SPRINT4/Sobre/html/sobre.html`
+
+Explica o propósito e os objetivos do projeto HealthPal. Inclui informações sobre a equipe desenvolvedora e visão do produto.
+
+### Painel Administrativo
+
+**Local:** `SPRINT4/telaAdmin/html/`
+
+Duas páginas principais:
+
+* `usuarios.html`: gerencia usuários (visualizar, editar, excluir)
+* `artigos.html`: publica novos conteúdos educativos
+
+Essas páginas são acessadas apenas por administradores autenticados e fazem uso extensivo de PHP para interações com o banco.
 
 ---
 
-## CSS (`css/index.css`)
+## Estrutura do Banco de Dados
 
-```css
-[data-theme="modern"] {
-  --clr-background: #F0F0F0;
-  --clr-font: #222222;
-  --clr-sidebar: #0099CC;
-  --clr-sidebar-hover: #33CC66;
-  --clr-navbar: #FFFFFF;
-  --clr-navbar-text: #0099CC;
-  --clr-button: #33CC66;
-  --clr-button-text: #FFFFFF;
-  --clr-highlight: #0099CC;
-  --clr-graph-lines: #33CC66;
-  --clr-graph-points: #0099CC;
-  --clr-shadow: rgba(0,0,0,0.1);
-  /* …outras variáveis… */
-}
+A base de dados está definida nos arquivos `create.sql` e `inserts.sql`. Possui tabelas como `usuarios`, `registros`, `alimentos`, `atividades`, entre outras.
 
-/* Sidebar Superior */
-.top-sidebar {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 60px;
-  background-color: var(--clr-navbar);
-  box-shadow: var(--clr-shadow);
-  z-index: 5;
-  display: flex; align-items: center;
-  padding: 0 20px;
-}
-
-/* Vídeo de Fundo */
-.bg-video {
-  object-fit: cover;
-  width: 100%; height: 100vh;
-  position: fixed; top: 0; left: 0;
-  z-index: -1;
-}
-
-/* Container Principal */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 100px 20px 20px;
-  text-align: center;
-}
-
-/* Cards */
-.cards-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 1rem;
-}
-.status {
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  box-shadow: var(--clr-shadow);
-}
-.status button {
-  margin-top: 1rem;
-  background-color: var(--clr-button);
-  color: var(--clr-button-text);
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
-  cursor: pointer;
-}
-```
+O arquivo `TriggerUsuarioCalculaIMC.sql` implementa uma trigger que calcula o IMC automaticamente toda vez que um novo usuário é inserido, garantindo consistência no dado.
 
 ---
 
-## JavaScript (`js/teste.js`)
+## Segurança e Sessões
 
-Implementar:
+As sessões PHP são utilizadas para garantir que apenas usuários autenticados acessem páginas protegidas. O arquivo `verificar_sessao.php` controla o acesso das páginas internas e administrativas.
 
-```js
-// Alterna tema claro/escuro
-const switchToggle = document.querySelector('.switch');
-switchToggle.addEventListener('click', () => {
-  const html = document.documentElement;
-  html.dataset.theme = html.dataset.theme === 'modern' ? 'dark' : 'modern';
-});
-
-// Toggle menu em telas pequenas
-const menuToggle = document.querySelector('.menu-toggle');
-const menu = document.querySelector('.menu');
-menuToggle.addEventListener('click', () => {
-  menu.classList.toggle('active');
-});
-
-// Redirecionamento de perfil
-const profileIcon = document.querySelector('.profile-icon');
-profileIcon.addEventListener('click', () => {
-  const isLogged = sessionStorage.getItem('isLogged');
-  if (isLogged) {
-    window.location.href = '/perfil.html';
-  } else {
-    window.location.href = '/login.html';
-  }
-});
-```
+Recomenda-se que as senhas armazenadas no banco passem por um processo de hashing seguro (como `password_hash`), embora isso não esteja claramente implementado no código fornecido.
 
 ---
 
-## Personalização e Extensões
+## Considerações Finais
 
-* **Novo tema**: criar `[data-theme="dark"]` com variáveis ajustadas.
-* **Novas seções**: replicar `<section class="status">…</section>`.
-* **Acessibilidade**: adicionar `aria-label` em botões e ícones.
-* **Internacionalização**: usar atributos `data-i18n` e JSON de traduções.
+O projeto HealthPal demonstra uma boa separação de responsabilidades, com foco em usabilidade, educação e apoio ao estilo de vida saudável. A estrutura modular do código e o uso de tecnologias populares tornam o projeto acessível a novos colaboradores e facilmente escalável.
 
----
+Essa wiki pode ser expandida no futuro com seções sobre testes, deploy, roadmap e contribuições da comunidade.
+
 
 ## Como Contribuir
 
