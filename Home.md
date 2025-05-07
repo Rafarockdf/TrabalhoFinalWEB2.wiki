@@ -1,11 +1,3 @@
-**Formatando a documentação**
-
-A solicitação do usuário é para formatar a documentação de modo que ele possa copiar e colar diretamente, sem complicações. Parece que a melhor abordagem seria fornecer tudo em markdown simples, sem tags HTML ou de código, permitindo uma cópia direta. No entanto, deixa claro que o uso de "code fences" no markdown pode ser uma boa ideia para amostras de código, mas não para o texto geral. Vou garantir que o formato permita fácil reutilização na wiki do GitHub.
-
-
-Pensou por 4 segundos
-
-
 ## Página Inicial
 
 Esta documentação descreve a **Página Inicial** (`index.html`) do projeto, pronta para uso em um Wiki do GitHub.
