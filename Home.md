@@ -33,8 +33,211 @@ O desenvolvimento do HealthPal integrou diversas tecnologias modernas:
 
 * Reset CSS (Meyer): utilizado para normalizar o estilo em todos os navegadores.
 * Organização modular em pastas por sprint e por área funcional.
+---
+
+## Tecnologias Utilizadas
+
+O desenvolvimento do HealthPal integrou diversas tecnologias modernas:
+
+**Frontend:**
+
+* HTML5 e CSS3: utilizados para estruturação e estilização das páginas.
+* JavaScript: scripts para validações, interações dinâmicas e carregamento de conteúdo assíncrono.
+* ApexCharts.js: biblioteca de gráficos utilizada na dashboard para visualização dos dados de progresso do usuário.
+* Font Awesome: ícones utilizados em toda a aplicação.
+* Google Fonts: tipografias modernas e legíveis.
+
+**Backend:**
+
+* PHP: manipulação de dados, autenticação, requisições ao banco e segurança básica.
+
+**Banco de Dados:**
+
+* MySQL: estrutura relacional para armazenar dados de usuários, registros de atividades, alimentos, entre outros.
+* SQL Trigger: `TriggerUsuarioCalculaIMC.sql` calcula o IMC automaticamente ao registrar um novo usuário.
+
+**Outros:**
+
+* Reset CSS (Meyer): utilizado para normalizar o estilo em todos os navegadores.
+* Organização modular em pastas por sprint e por área funcional.
 
 ---
+
+## Tecnologias e Funcionalidades Avançadas em CSS, JS e PHP
+
+Este capítulo aprofunda o uso das tecnologias aplicadas especificamente às funcionalidades interativas e visuais, como modo escuro, manipulação de DOM e lógica de backend.
+
+### CSS Avançado
+
+O projeto faz uso de diversas técnicas modernas de CSS:
+
+* **Modo Escuro:** O modo escuro é implementado com classes condicionais. O CSS alterna variáveis de cor dependendo da presença da classe `dark-mode` no `body`.
+
+```css
+body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+```
+
+* **Media Queries:** Para responsividade em diversos dispositivos.
+
+```css
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
+```
+
+* **Transições suaves:** Melhoram a experiência ao alternar temas.
+
+```css
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+```
+
+### JavaScript (JS)
+
+O JavaScript desempenha papel essencial no dinamismo e interatividade do sistema:
+
+* **Modo Escuro (Dark Mode):**
+
+```javascript
+const toggle = document.getElementById('dark-mode-toggle');
+toggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+});
+```
+
+* **Validação de Formulários:**
+
+```javascript
+function validarCadastro() {
+  const nome = document.getElementById('nome').value;
+  if (nome.trim() === '') {
+    alert('Nome é obrigatório');
+    return false;
+  }
+  return true;
+}
+```
+
+* **Atualização Dinâmica de Gráficos com ApexCharts:**
+
+```javascript
+function atualizarGrafico(dados) {
+  chart.updateSeries([{
+    data: dados
+  }]);
+}
+```
+
+* **Manipulação do DOM para feedback ao usuário:**
+
+```javascript
+function mostrarMensagem(msg) {
+  document.getElementById('mensagem').innerText = msg;
+}
+```
+
+### PHP
+
+O PHP é utilizado no backend principalmente para autenticação, armazenamento de dados e controle de sessões:
+
+* **Login Seguro com Sessões:**
+
+```php
+session_start();
+if ($_POST['email'] && $_POST['senha']) {
+  // busca no banco e validação
+  $_SESSION['email'] = $_POST['email'];
+  header('Location: ../Dasboard/html/dashboard.html');
+}
+```
+
+* **Gravação de Registros (ex: alimentação):**
+
+```php
+include('../conexao.php');
+$alimento = $_POST['alimento'];
+$query = "INSERT INTO registros_alimentacao (alimento) VALUES ('$alimento')";
+mysqli_query($conexao, $query);
+```
+
+* **Trigger SQL integrada:**
+  O PHP insere dados no banco que são automaticamente tratados pela trigger que calcula o IMC.
+
+Essa combinação entre as tecnologias permite que o sistema seja fluido, responsivo, acessível e seguro, com boa experiência de usuário e fácil manutenção para os desenvolvedores.
+
+---
+
+## Estrutura de Pastas
+
+```
+HealthPal/
+├── SPRINT4/
+│   ├── Cadastro/
+│   │   ├── css/
+│   │   ├── html/
+│   │   ├── js/
+│   │   └── php/
+│   ├── Dasboard/
+│   │   ├── css/
+│   │   ├── html/
+│   │   ├── js/
+│   │   └── php/
+│   ├── Login/
+│   │   ├── css/
+│   │   ├── html/
+│   │   ├── js/
+│   │   └── php/
+│   ├── Perfil/
+│   │   ├── css/
+│   │   ├── html/
+│   │   ├── js/
+│   │   └── php/
+│   ├── Sobre/
+│   │   ├── css/
+│   │   ├── html/
+│   │   └── js/
+│   ├── Tela Educacao/
+│   │   ├── CSS/
+│   │   ├── HTML/
+│   │   └── JS/
+│   ├── Tela Inicial/
+│   │   ├── css/
+│   │   ├── html/
+│   │   └── js/
+│   ├── Tela intermediaria/
+│   │   ├── css/
+│   │   ├── html/
+│   │   └── js/
+│   ├── telaCalculadora/
+│   │   ├── css/
+│   │   ├── html/
+│   │   └── js/
+│   └── telaRegistros/
+│       ├── css/
+│       ├── html/
+│       ├── js/
+│       └── php/
+├── SQL/
+│   ├── create.sql
+│   ├── inserts.sql
+│   └── TriggerUsuarioCalculaIMC.sql
+└── Verificar/
+    └── verificar_sessao.php
+```
+---
+
+
 
 ## Páginas do Sistema
 
